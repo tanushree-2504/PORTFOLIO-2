@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanushree Borkar — Biomedical Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F7F5;
+    --ink:#111111;
+    --orange:#F47C20;
+    --navy:#123B5D;
+    --clinical:#DCECF4;
+    --teal:#1E8C87;
+    --line:#111111;
+    --muted:#5C5C58;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation:none !important; transition:none !important;} }
+
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif; letter-spacing:-0.01em;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace; text-transform:uppercase; font-size:12px; letter-spacing:0.12em; color:var(--orange); font-weight:500;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  section{padding:96px 0;}
+  .rule{border-top:1px solid var(--line);}
+
+  /* NAV */
+  #nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,247,245,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(17,17,17,0.1);
+  }
+  #nav .wrap{display:flex; align-items:center; justify-content:space-between; padding-top:18px; padding-bottom:18px;}
+  #nav .logo{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:18px;}
+  #nav .logo span{color:var(--orange);}
+  #nav ul{display:flex; gap:28px; list-style:none;}
+  #nav ul li a{font-size:14px; font-weight:500; text-decoration:none; color:var(--ink); opacity:0.7; transition:opacity .2s;}
+  #nav ul li a:hover, #nav ul li a.active{opacity:1; color:var(--orange);}
+  #nav .cta{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.06em;
+    border:1px solid var(--ink); padding:9px 16px; text-decoration:none; white-space:nowrap;
+    transition: all .2s;
+  }
+  #nav .cta:hover{background:var(--ink); color:var(--bg);}
+  #navToggle{display:none; background:none; border:none; font-size:24px; cursor:pointer;}
+
+  /* HERO */
+  #hero{padding-top:64px; padding-bottom:80px;}
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:start;}
+  .hero-headline{font-size:clamp(42px,6vw,74px); font-weight:700; line-height:1.02; margin:18px 0 24px;}
+  .hero-headline .accent{color:var(--orange);}
+  .hero-sub{font-size:17px; color:var(--muted); max-width:480px; margin-bottom:32px;}
+  .hero-buttons{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:40px;}
+  .btn{
+    font-family:'IBM Plex Mono',monospace; font-size:13px; text-transform:uppercase; letter-spacing:0.06em;
+    padding:14px 22px; text-decoration:none; display:inline-block; border:1px solid var(--ink); transition:all .2s;
+  }
+  .btn-primary{background:var(--ink); color:var(--bg);}
+  .btn-primary:hover{background:var(--orange); border-color:var(--orange);}
+  .btn-ghost:hover{background:var(--ink); color:var(--bg);}
+  .focus-block{border:1px solid var(--line); padding:22px 24px;}
+  .focus-block .eyebrow{margin-bottom:12px;}
+  .focus-block ul{list-style:none; font-size:15px;}
+  .focus-block ul li{padding:6px 0; border-top:1px solid rgba(17,17,17,0.08); display:flex; justify-content:space-between;}
+  .focus-block ul li:first-child{border-top:none;}
+
+  .status-panel{
+    background:var(--ink); color:var(--bg); padding:28px; margin-top:24px;
+  }
+  .status-panel .dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--teal); margin-right:8px;}
+  .status-panel .eyebrow{color:rgba(247,247,245,0.55); margin-bottom:10px;}
+  .status-panel .status-line{font-family:'IBM Plex Mono',monospace; font-size:13px; margin-bottom:20px;}
+  .status-panel .row{display:flex; justify-content:space-between; font-size:14px; padding:8px 0; border-top:1px solid rgba(247,247,245,0.15);}
+  .status-panel .row span:first-child{color:rgba(247,247,245,0.55);}
+
+  .ecg-wrap{border:1px solid var(--line); margin-top:24px; padding:20px 20px 8px; position:relative; overflow:hidden;}
+  .ecg-wrap svg{width:100%; height:60px; display:block;}
+  .ecg-label{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-top:6px;}
+  #ecgPath{stroke:var(--orange); stroke-width:2; fill:none; stroke-dasharray:600; stroke-dashoffset:600; animation:draw 3.2s linear infinite;}
+  @keyframes draw{ to{stroke-dashoffset:-600;} }
+
+  /* SECTION HEADS */
+  .section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:48px; gap:24px; flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(30px,4vw,44px); font-weight:700; line-height:1.05;}
+  .section-num{font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--muted);}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px;}
+  .about-statement{font-size:26px; font-weight:600; font-family:'Space Grotesk',sans-serif; line-height:1.3;}
+  .about-body p{font-size:16px; color:var(--muted); margin-bottom:16px;}
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:48px; border-top:1px solid var(--line);}
+  .stat{padding:20px 20px 0; border-right:1px solid var(--line);}
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:'Space Grotesk',sans-serif; font-size:36px; font-weight:700; color:var(--orange);}
+  .stat .label{font-size:13px; color:var(--muted); margin-top:4px;}
+
+  /* FOCUS CARDS */
+  .focus-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .focus-card{background:var(--card); padding:32px 28px; transition:background .2s;}
+  .focus-card:hover{background:var(--clinical);}
+  .focus-card .fc-num{font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--orange); margin-bottom:18px;}
+  .focus-card h3{font-size:19px; margin-bottom:10px;}
+  .focus-card p{font-size:14.5px; color:var(--muted);}
+
+  /* PROJECTS */
+  .project-card{border:1px solid var(--line); margin-bottom:24px;}
+  .project-top{padding:32px; display:grid; grid-template-columns:1fr 1fr; gap:32px;}
+  .project-meta{display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;}
+  .tag{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; padding:4px 10px; border:1px solid var(--line);}
+  .tag.orange{background:var(--orange); color:#111; border-color:var(--orange); font-weight:500;}
+  .project-card h3{font-size:26px; margin-bottom:12px;}
+  .project-card .desc{color:var(--muted); font-size:15px; margin-bottom:18px;}
+  .tech-tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .tech-tags span{font-family:'IBM Plex Mono',monospace; font-size:11px; background:var(--clinical); color:var(--navy); padding:5px 10px;}
+  .tech-flow{font-family:'IBM Plex Mono',monospace; font-size:12.5px; line-height:2.1; color:var(--navy); background:var(--clinical); padding:18px 20px;}
+  details.case{border-top:1px solid var(--line);}
+  details.case summary{
+    padding:16px 32px; cursor:pointer; font-family:'IBM Plex Mono',monospace; font-size:12px;
+    text-transform:uppercase; letter-spacing:0.06em; list-style:none; display:flex; justify-content:space-between; align-items:center;
+  }
+  details.case summary::-webkit-details-marker{display:none;}
+  details.case summary::after{content:"+"; font-size:16px;}
+  details.case[open] summary::after{content:"–";}
+  .case-body{padding:0 32px 28px;}
+  .case-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin-top:16px;}
+  .case-item .eyebrow{margin-bottom:6px;}
+  .case-item p{font-size:14.5px; color:var(--muted);}
+
+  .other-projects{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:40px;}
+  .op-card{background:var(--card); padding:26px;}
+  .op-card .tag{margin-bottom:14px; display:inline-block;}
+  .op-card h4{font-size:16.5px; margin-bottom:8px; font-family:'Space Grotesk',sans-serif;}
+  .op-card p{font-size:13.5px; color:var(--muted);}
+
+  /* PROCESS */
+  .process-row{display:flex; border:1px solid var(--line); overflow-x:auto;}
+  .process-step{flex:1; min-width:150px; padding:24px 20px; border-right:1px solid var(--line);}
+  .process-step:last-child{border-right:none;}
+  .process-step .pnum{font-family:'IBM Plex Mono',monospace; color:var(--orange); font-size:13px; margin-bottom:10px;}
+  .process-step h4{font-size:15px; margin-bottom:6px;}
+  .process-step p{font-size:13px; color:var(--muted);}
+
+  /* SKILLS */
+  .skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:36px;}
+  .skill-cat .eyebrow{margin-bottom:14px;}
+  .skill-tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .skill-tags span{font-size:13.5px; border:1px solid var(--line); padding:6px 12px;}
+
+  /* EXPERIENCE */
+  .timeline{border-left:2px solid var(--line); margin-left:6px;}
+  .tl-item{position:relative; padding:0 0 40px 32px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{content:""; position:absolute; left:-7px; top:4px; width:12px; height:12px; border-radius:50%; background:var(--orange); border:2px solid var(--bg);}
+  .tl-item .tl-date{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--orange); margin-bottom:4px;}
+  .tl-item h4{font-size:18px; margin-bottom:2px;}
+  .tl-item .org{font-size:14px; color:var(--muted); margin-bottom:10px;}
+  .tl-item p{font-size:14.5px; color:var(--muted);}
+
+  /* RESEARCH */
+  .research-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .research-card{border:1px solid var(--line); padding:26px;}
+  .research-card .tag{margin-bottom:14px; display:inline-block;}
+  .research-card h4{font-size:17px; margin-bottom:8px; font-family:'Space Grotesk',sans-serif;}
+  .research-card p{font-size:13.5px; color:var(--muted);}
+  .cert-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;}
+  .cert-row span{font-size:13px; border:1px solid var(--line); padding:8px 14px; background:var(--card);}
+
+  /* RESUME CTA */
+  #resumecta{background:var(--ink); color:var(--bg);}
+  #resumecta h2{font-size:clamp(32px,5vw,54px); font-weight:700; line-height:1.08; margin-bottom:20px;}
+  #resumecta .accent{color:var(--orange);}
+  #resumecta p{color:rgba(247,247,245,0.7); font-size:17px; max-width:520px; margin-bottom:36px;}
+  #resumecta .btn-primary{background:var(--orange); border-color:var(--orange); color:#111;}
+  #resumecta .btn-ghost{border-color:rgba(247,247,245,0.4); color:var(--bg);}
+  #resumecta .btn-ghost:hover{background:var(--bg); color:var(--ink);}
+
+  /* CONTACT */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px;}
+  .contact-list a{display:flex; justify-content:space-between; padding:18px 0; border-top:1px solid var(--line); text-decoration:none; font-size:16px;}
+  .contact-list a:last-child{border-bottom:1px solid var(--line);}
+  .contact-list a span:last-child{color:var(--orange); font-family:'IBM Plex Mono',monospace; font-size:13px;}
+  form{display:flex; flex-direction:column; gap:16px;}
+  form input, form textarea{
+    background:transparent; border:none; border-bottom:1px solid var(--line); padding:12px 0; font-family:'Inter',sans-serif; font-size:15px; color:var(--ink);
+  }
+  form input:focus, form textarea:focus{outline:none; border-color:var(--orange);}
+  form ::placeholder{color:var(--muted);}
+  form button{
+    margin-top:10px; align-self:flex-start; font-family:'IBM Plex Mono',monospace; font-size:13px; text-transform:uppercase;
+    letter-spacing:0.06em; background:var(--ink); color:var(--bg); border:none; padding:14px 24px; cursor:pointer; transition:background .2s;
+  }
+  form button:hover{background:var(--orange); color:#111;}
+
+  /* FOOTER */
+  footer{padding:40px 0; border-top:1px solid var(--line);}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  footer .fname{font-family:'Space Grotesk',sans-serif; font-weight:600;}
+  footer .ftag{font-size:13px; color:var(--muted); margin-top:4px;}
+  footer ul{display:flex; gap:20px; list-style:none;}
+  footer ul a{text-decoration:none; font-size:14px;}
+  footer .sysline{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); margin-top:20px; text-align:center;}
+
+  @media (max-width:880px){
+    #nav ul, #nav .cta{display:none;}
+    #navToggle{display:block;}
+    .hero-grid, .about-grid, .contact-grid{grid-template-columns:1fr;}
+    .focus-grid, .other-projects{grid-template-columns:1fr;}
+    .project-top{grid-template-columns:1fr;}
+    .stats{grid-template-columns:1fr 1fr;}
+    .stat{border-bottom:1px solid var(--line); padding-bottom:16px; margin-bottom:16px;}
+    .skills-grid{grid-template-columns:1fr;}
+    .case-grid{grid-template-columns:1fr;}
+    section{padding:64px 0;}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#hero" class="logo">TANUSHREE<span>.</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="cta" href="#resumecta">View Resume</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Biomedical Engineering · MedTech · R&amp;D · Healthcare Technology</div>
+        <h1 class="hero-headline">Engineering<br>technology for<br><span class="accent">better health.</span></h1>
+        <p class="hero-sub">Biomedical engineering student focused on medical devices, embedded systems, biomedical instrumentation, and AI-driven healthcare diagnostics — grounded in direct clinical exposure.</p>
+        <div class="hero-buttons">
+          <a href="#work" class="btn btn-primary">View My Work</a>
+          <a href="#resumecta" class="btn btn-ghost">Download Resume</a>
+        </div>
+        <div class="ecg-wrap">
+          <svg viewBox="0 0 600 60" preserveAspectRatio="none">
+            <path id="ecgPath" d="M0,30 L60,30 L75,30 L85,10 L95,50 L105,5 L115,45 L125,30 L180,30 L195,30 L205,10 L215,50 L225,5 L235,45 L245,30 L300,30 L315,30 L325,10 L335,50 L345,5 L355,45 L365,30 L420,30 L435,30 L445,10 L455,50 L465,5 L475,45 L485,30 L540,30 L555,30 L565,10 L575,50 L585,5 L595,45 L600,30"/>
+          </svg>
+          <div class="ecg-label">Live signal reference — cardiac risk-scoring pipeline</div>
+        </div>
+      </div>
+      <div>
+        <div class="focus-block">
+          <div class="eyebrow">Focus</div>
+          <ul>
+            <li><span>Medical Devices</span><span class="mono">01</span></li>
+            <li><span>Biomedical Instrumentation</span><span class="mono">02</span></li>
+            <li><span>Healthcare AI</span><span class="mono">03</span></li>
+            <li><span>Embedded Systems</span><span class="mono">04</span></li>
+          </ul>
+        </div>
+        <div class="status-panel">
+          <div class="eyebrow">System Status</div>
+          <div class="status-line"><span class="dot"></span>AVAILABLE FOR OPPORTUNITIES</div>
+          <div class="row"><span>Location</span><span>Nagpur, India</span></div>
+          <div class="row"><span>Focus</span><span>Medical Devices, Healthcare AI</span></div>
+          <div class="row"><span>Graduation</span><span>2027</span></div>
+          <div class="row"><span>Publications</span><span>1 published, 1 in review</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="rule">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Engineering with<br>a clinical purpose.</h2>
+      <span class="section-num">01 / About</span>
+    </div>
+    <div class="about-grid">
+      <div class="about-statement">Turning healthcare problems into engineered solutions — from schematic to clinician-facing report.</div>
+      <div class="about-body">
+        <p>I'm a Biomedical Engineering student at RKNEC, Nagpur, expected to graduate in 2027. My work sits at the intersection of hardware and clinical reality: I design and lay out PCBs for physiological monitoring devices, build embedded telemetry platforms, and develop interpretable AI models for cardiac and diagnostic support.</p>
+        <p>That technical work is grounded in time spent inside real clinical environments — surveying equipment across OT, ICU, and Radiology at KIMS Kingsway Hospital — so the systems I build account for how they'll actually be used, maintained, and trusted at the bedside.</p>
+        <p>I'm currently building working knowledge of the regulatory and quality frameworks that govern this industry — ISO 13485, ISO 14971, and IEC 62304 — because a device that isn't engineered for compliance isn't engineered for the real world.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">4+</div><div class="label">Years of biomedical engineering education</div></div>
+      <div class="stat"><div class="num">10+</div><div class="label">Independent &amp; team-built projects</div></div>
+      <div class="stat"><div class="num">2</div><div class="label">Publications — 1 published, 1 in review</div></div>
+      <div class="stat"><div class="num">3</div><div class="label">Hospital, research &amp; industry experiences</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="focus" class="rule">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What I engineer.</h2>
+      <span class="section-num">02 / Capabilities</span>
+    </div>
+    <div class="focus-grid">
+      <div class="focus-card"><div class="fc-num">01</div><h3>Medical Devices</h3><p>End-to-end device design — schematic, PCB layout, component selection, and 3D validation of physiological monitoring hardware.</p></div>
+      <div class="focus-card"><div class="fc-num">02</div><h3>Biomedical Instrumentation</h3><p>Sensors, signal chains, and physiological monitoring circuits — from acquisition through to clinically meaningful output.</p></div>
+      <div class="focus-card"><div class="fc-num">03</div><h3>Healthcare AI</h3><p>Interpretable machine learning for diagnostic support — CNNs, Grad-CAM, and neuro-symbolic scoring built for clinical auditability.</p></div>
+      <div class="focus-card"><div class="fc-num">04</div><h3>Clinical Engineering</h3><p>Equipment familiarity across OT, ICU, and Radiology — reliability assessment and understanding of real clinical workflow constraints.</p></div>
+      <div class="focus-card"><div class="fc-num">05</div><h3>Embedded Systems</h3><p>Arduino and ESP32-based telemetry, real-time monitoring pipelines, and hardware troubleshooting under real-world conditions.</p></div>
+      <div class="focus-card"><div class="fc-num">06</div><h3>Digital Health</h3><p>Dashboards, monitoring systems, and connected-device software that make device data usable for clinicians and patients.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="rule">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Selected<br>engineering work.</h2>
+      <span class="section-num">03 / Projects</span>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div>
+          <div class="project-meta"><span class="tag orange">Medical Device</span><span class="tag">Hardware</span></div>
+          <h3>Pulse Oximeter PCB Design</h3>
+          <p class="desc">A complete pulse oximeter PCB built end-to-end — schematic capture, footprint assignment, copper-pour layout, and 3D render — integrating an SpO2/heart-rate sensor, OLED display, and Li-ion charging circuit around an ESP32.</p>
+          <div class="tech-tags"><span>KiCad</span><span>ESP32-WROOM-32</span><span>MAX30102</span><span>SSD1306 OLED</span><span>TP4056</span></div>
+        </div>
+        <div class="tech-flow">
+          SENSOR (MAX30102)<br>&nbsp;&nbsp;↓<br>ESP32-WROOM-32<br>&nbsp;&nbsp;↓<br>SIGNAL PROCESSING<br>&nbsp;&nbsp;↓<br>SSD1306 OLED DISPLAY<br>&nbsp;&nbsp;↓<br>TP4056 CHARGE MGMT
+        </div>
+      </div>
+      <details class="case">
+        <summary>View case study</summary>
+        <div class="case-body">
+          <div class="case-grid">
+            <div class="case-item"><div class="eyebrow">Problem</div><p>Physiological monitoring devices need reliable sensor integration on compact, battery-powered hardware — an accessible way to practice real device-level design constraints.</p></div>
+            <div class="case-item"><div class="eyebrow">Approach</div><p>Full schematic capture in KiCad, component and footprint selection, layout with copper pour for signal integrity, and 3D rendering to validate physical fit before fabrication.</p></div>
+            <div class="case-item"><div class="eyebrow">Result</div><p>Complete, fabrication-ready PCB design with documented component rationale, delivered as a recruiter-facing project brief.</p></div>
+            <div class="case-item"><div class="eyebrow">Next Steps</div><p>Fabrication, bring-up testing, and firmware validation against reference pulse oximetry readings.</p></div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div>
+          <div class="project-meta"><span class="tag orange">Embedded Systems</span><span class="tag">Telemetry</span></div>
+          <h3>Embedded Medical Device Validation &amp; Telemetry Platform</h3>
+          <p class="desc">A complete hardware-software platform built from scratch for real-time simulation and monitoring of ECG and temperature parameters, with a UART-based device-to-cloud pipeline and live dashboard.</p>
+          <div class="tech-tags"><span>Arduino UNO</span><span>ESP32</span><span>UART</span><span>Streamlit</span></div>
+        </div>
+        <div class="tech-flow">
+          ARDUINO UNO (ECG + TEMP)<br>&nbsp;&nbsp;↓ UART<br>ESP32<br>&nbsp;&nbsp;↓ WIFI (2.4GHZ)<br>CLOUD PIPELINE<br>&nbsp;&nbsp;↓<br>LIVE STREAMLIT DASHBOARD
+        </div>
+      </div>
+      <details class="case">
+        <summary>View case study</summary>
+        <div class="case-body">
+          <div class="case-grid">
+            <div class="case-item"><div class="eyebrow">Problem</div><p>Real-time device monitoring pipelines need to be resilient to easy-to-miss configuration failures that can silently break clinical telemetry.</p></div>
+            <div class="case-item"><div class="eyebrow">Approach</div><p>Built the full stack solo — device-side simulation, UART-based data transfer, ESP32 cloud pipeline, and a live Streamlit dashboard for visualization.</p></div>
+            <div class="case-item"><div class="eyebrow">Result</div><p>Diagnosed and resolved a WiFi connectivity failure by identifying ESP32's 2.4GHz-only requirement — a small but clinically relevant configuration lesson.</p></div>
+            <div class="case-item"><div class="eyebrow">Next Steps</div><p>Add redundant connectivity handling and alerting for dropped telemetry sessions.</p></div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div>
+          <div class="project-meta"><span class="tag orange">AI / ML</span><span class="tag">Biomedical Signal Processing</span></div>
+          <h3>Explainable Cardiac Risk-Scoring Pipeline</h3>
+          <p class="desc">Team-built cardiac risk pipeline combining a residual 1D CNN with rule-based scoring so predictions are auditable against real waveform features rather than opaque.</p>
+          <div class="tech-tags"><span>PTB-XL Dataset</span><span>Residual 1D CNN</span><span>Grad-CAM</span><span>Neuro-symbolic Scoring</span><span>Streamlit</span></div>
+        </div>
+        <div class="tech-flow">
+          ECG SIGNAL<br>&nbsp;&nbsp;↓<br>RESIDUAL 1D CNN<br>&nbsp;&nbsp;↓<br>GRAD-CAM + RULE SCORING (60/40)<br>&nbsp;&nbsp;↓<br>CLINICIAN-READABLE REPORT
+        </div>
+      </div>
+      <details class="case">
+        <summary>View case study</summary>
+        <div class="case-body">
+          <div class="case-grid">
+            <div class="case-item"><div class="eyebrow">Problem</div><p>Black-box cardiac risk models are hard for clinicians to trust or audit against real waveform evidence.</p></div>
+            <div class="case-item"><div class="eyebrow">My Contribution</div><p>Owned the interpretability and scoring layer — combined the CNN output with rule-based scoring (60/40 weighting) and Grad-CAM visualization.</p></div>
+            <div class="case-item"><div class="eyebrow">Result</div><p>Generated automated, clinician-readable diagnostic reports, deployed via Streamlit for end-to-end demonstration.</p></div>
+            <div class="case-item"><div class="eyebrow">Next Steps</div><p>Validate scoring weights against a larger, clinically annotated dataset.</p></div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="other-projects">
+      <div class="op-card"><span class="tag">AI / ML</span><h4>ECG Ischemia Detection</h4><p>Residual 1D CNN with Grad-CAM interpretability and Gemini-based automated clinical report generation. BTech capstone.</p></div>
+      <div class="op-card"><span class="tag">AI / ML</span><h4>Federated Oral Cancer Detection</h4><p>Privacy-preserving federated learning (FedAvg, FedProx, DP-SGD) across 11,283 histopathological images — F1: 0.9681–0.9814. Submitted to Springer.</p></div>
+      <div class="op-card"><span class="tag">Embedded</span><h4>Smart Medication Delivery System</h4><p>ESP32 + RTC-triggered IoT dispenser with Blynk remote monitoring, targeting medication adherence and dosing safety.</p></div>
+      <div class="op-card"><span class="tag">Healthcare Software</span><h4>Hospital Saline Monitoring Dashboard</h4><p>Spring Boot + JavaFX dashboard for tracking IV fluid levels, reducing manual nursing checks.</p></div>
+      <div class="op-card"><span class="tag">AI / ML</span><h4>MediBot</h4><p>Flask + Random Forest symptom-checking chatbot trained on a 48-symptom dataset, containerized and deployed live.</p></div>
+      <div class="op-card"><span class="tag">Computer Vision</span><h4>Blood Bag Safety Verification</h4><p>OpenCV + QR-code based verification system for blood bag safety.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="rule">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>From problem<br>to prototype.</h2>
+      <span class="section-num">04 / Process</span>
+    </div>
+    <div class="process-row">
+      <div class="process-step"><div class="pnum">01</div><h4>Identify</h4><p>Clinical or healthcare problem</p></div>
+      <div class="process-step"><div class="pnum">02</div><h4>Research</h4><p>Clinical + technical requirements</p></div>
+      <div class="process-step"><div class="pnum">03</div><h4>Design</h4><p>System architecture &amp; schematics</p></div>
+      <div class="process-step"><div class="pnum">04</div><h4>Build</h4><p>Hardware + software prototype</p></div>
+      <div class="process-step"><div class="pnum">05</div><h4>Test</h4><p>Performance &amp; reliability</p></div>
+      <div class="process-step"><div class="pnum">06</div><h4>Validate</h4><p>Against engineering requirements</p></div>
+      <div class="process-step"><div class="pnum">07</div><h4>Iterate</h4><p>Improve the solution</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="rule">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Engineering toolkit.</h2>
+      <span class="section-num">05 / Skills</span>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-cat"><div class="eyebrow">Biomedical / Clinical</div><div class="skill-tags"><span>Biomedical Instrumentation</span><span>Medical Devices</span><span>ECG</span><span>Physiological Signals</span><span>Clinical Equipment</span><span>Device Validation</span></div></div>
+      <div class="skill-cat"><div class="eyebrow">PCB Design</div><div class="skill-tags"><span>KiCad</span><span>Schematic Capture</span><span>Footprint Assignment</span><span>Layout</span><span>Copper Pour</span><span>3D Rendering</span></div></div>
+      <div class="skill-cat"><div class="eyebrow">Embedded Systems</div><div class="skill-tags"><span>Arduino</span><span>ESP32</span><span>UART</span><span>RTOS Concepts</span><span>Real-time Telemetry</span></div></div>
+      <div class="skill-cat"><div class="eyebrow">AI / Data</div><div class="skill-tags"><span>PyTorch</span><span>scikit-learn</span><span>CNNs</span><span>Grad-CAM</span><span>Federated Learning</span><span>Differential Privacy</span></div></div>
+      <div class="skill-cat"><div class="eyebrow">Programming</div><div class="skill-tags"><span>Python</span><span>C</span><span>Java</span></div></div>
+      <div class="skill-cat"><div class="eyebrow">Software &amp; Tools</div><div class="skill-tags"><span>Streamlit</span><span>Flask</span><span>Docker</span><span>LabVIEW</span><span>Blynk</span><span>MySQL</span></div></div>
+      <div class="skill-cat"><div class="eyebrow">Quality &amp; Regulatory <em>(in progress)</em></div><div class="skill-tags"><span>ISO 13485</span><span>ISO 14971</span><span>IEC 62304</span><span>FDA 510(k)</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="rule">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Experience beyond<br>the classroom.</h2>
+      <span class="section-num">06 / Experience</span>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">July 2026 · 6 days</div>
+        <h4>Biomedical Equipment Workshop</h4>
+        <div class="org">KIMS Kingsway Hospital, Nagpur</div>
+        <p>Surveyed and studied hospital equipment across OT, ICU, and Radiology, with focused study of MRI systems. Assessed device reliability and failure points, building a practical, device-level understanding of patient safety and OR workflow continuity.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">May–June 2026</div>
+        <h4>AI &amp; Machine Learning Intern</h4>
+        <div class="org">V S Informatics Pvt Ltd, Nagpur</div>
+        <p>Completed applied AI/ML training with a focus on healthcare data and diagnostic applications.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">June 2024</div>
+        <h4>Research Intern — Multianalyte Point-of-Care Device</h4>
+        <div class="org">Centre for Microsystems, RCOEM, Nagpur</div>
+        <p>Contributed to development of a point-of-care diagnostic device for kidney disorders, supporting biomedical data analysis and AI/ML-driven clinical decision-making.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research" class="rule">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Research. Innovation.<br>Impact.</h2>
+      <span class="section-num">07 / Research</span>
+    </div>
+    <div class="research-grid">
+      <div class="research-card">
+        <span class="tag orange">Published</span>
+        <h4>Sleep Paralysis: Neurobiology, Circadian Regulation, and the Emerging Role of Biosensors</h4>
+        <p>IJIRT, Vol. 12, Issue 4 · September 2025 · Impact Factor 8.017</p>
+      </div>
+      <div class="research-card">
+        <span class="tag">In Review</span>
+        <h4>Federated Deep Learning for Privacy-Preserving Oral Cancer Detection</h4>
+        <p>Submitted to Springer Machine Learning Journal · Federated F1: 0.9681–0.9814 on 11,283 histopathological images</p>
+      </div>
+    </div>
+    <div class="cert-row">
+      <span>Maven Electronics — Embedded Systems Certification</span>
+      <span>KIMS Kingsway — Biomedical Equipment Workshop</span>
+      <span>V S Informatics — AI &amp; ML Internship Certificate</span>
+      <span>Smart India Hackathon — Participant</span>
+      <span>Hacksagon, IIIT Gwalior — Participant</span>
+      <span>Women Innovation Competition, Unstop — Participant</span>
+    </div>
+  </div>
+</section>
+
+<section id="resumecta" class="rule">
+  <div class="wrap">
+    <h2>Looking for the next<br>engineering <span class="accent">challenge.</span></h2>
+    <p>Interested in medical devices, healthcare technology, clinical engineering, and R&amp;D opportunities at MedTech companies.</p>
+    <div class="hero-buttons">
+      <a href="#" class="btn btn-primary">Download Resume</a>
+      <a href="https://linkedin.com/in/tanushree-borkar-93929432a" class="btn btn-ghost">View LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="rule">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Let's build<br>what's next.</h2>
+      <span class="section-num">08 / Contact</span>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-list">
+        <a href="mailto:tanushree13185@gmail.com"><span>Email</span><span>tanushree13185@gmail.com</span></a>
+        <a href="https://linkedin.com/in/tanushree-borkar-93929432a"><span>LinkedIn</span><span>/in/tanushree-borkar</span></a>
+        <a href="https://github.com/tanushree-2504"><span>GitHub</span><span>@tanushree-2504</span></a>
+        <a href="tel:8788013185"><span>Phone</span><span>8788013185</span></a>
+      </div>
+      <form onsubmit="return false;">
+        <input type="text" placeholder="Your name">
+        <input type="email" placeholder="Your email">
+        <input type="text" placeholder="Subject">
+        <textarea rows="3" placeholder="Message"></textarea>
+        <button type="submit">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="fname">Tanushree Borkar</div>
+      <div class="ftag">Engineering technology for better healthcare.</div>
+    </div>
+    <ul>
+      <li><a href="https://linkedin.com/in/tanushree-borkar-93929432a">LinkedIn</a></li>
+      <li><a href="https://github.com/tanushree-2504">GitHub</a></li>
+      <li><a href="mailto:tanushree13185@gmail.com">Email</a></li>
+    </ul>
+  </div>
+  <div class="sysline">© 2026 Tanushree Borkar &nbsp;·&nbsp; SYSTEM // PORTFOLIO V1.0</div>
+</footer>
+
+<script>
+  const links = document.querySelectorAll('#nav ul a');
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+  });
+</script>
+
+</body>
+</html>
